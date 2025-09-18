@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Profile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="donor-style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="blood-drop" style="width: 25px; height: 25px; left: 10%; animation-delay: 2s; animation-duration: 18s;"></div>
+        <div class="blood-drop" style="width: 15px; height: 15px; left: 30%; animation-delay: 6s; animation-duration: 15s;"></div>
+        <div class="blood-drop" style="width: 40px; height: 40px; left: 50%; animation-delay: 10s; animation-duration: 20s;"></div>
+        <div class="blood-drop" style="width: 20px; height: 20px; left: 70%; animation-delay: 4s; animation-duration: 12s;"></div>
+        <div class="blood-drop" style="width: 30px; height: 30px; left: 90%; animation-delay: 8s; animation-duration: 17s;"></div>
+
+        <!-- Particles -->
+        <div class="particle" style="width:3px; height:3px; left:15%; top: 90%; animation-delay: 3s; animation-duration: 18s;"></div>
+        <div class="particle" style="width:2px; height:2px; left:40%; top: 80%; animation-delay: 8s; animation-duration: 22s;"></div>
+        <div class="particle" style="width:4px; height:4px; left:60%; top: 95%; animation-delay: 5s; animation-duration: 15s;"></div>
+    </div>
+    
+    <!-- Heartbeat animation -->
+    <div class="heartbeat-container">
+        <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+            <path class="heartbeat-line heartbeat-glow" d="M0,10 H5 L10,5 L20,15 L30,5 L40,15 L50,10 L60,10 L70,10 L80,10 L90,10 L100,10"></path>
+            <!-- Faint echoes for depth -->
+            <path class="heartbeat-line" style="opacity: 0.5; animation-delay: -1s;" d="M0,10 H5 L10,5 L20,15 L30,5 L40,15 L50,10 L60,10 L70,10 L80,10 L90,10 L100,10"></path>
+            <path class="heartbeat-line" style="opacity: 0.3; animation-delay: -2s;" d="M0,10 H5 L10,5 L20,15 L30,5 L40,15 L50,10 L60,10 L70,10 L80,10 L90,10 L100,10"></path>
+        </svg>
+    </div>
+
+    <div class="relative w-full z-10">
+        <nav class="sticky top-0 w-full p-4 flex items-center justify-between transition-all duration-300 backdrop-blur-md bg-white bg-opacity-80 shadow-md">
+            <div class="flex items-center space-x-2">
+                <!-- Blood drop logo SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="#b71c1c" viewBox="0 0 16 16">
+                    <path d="M7.788 15.698C2.569 8.653 1.956 7.472 0 4.547l-.053-.081A3.28 3.28 0 0 1 3.284 0a3.28 3.28 0 0 1 3.731 2.219c.287.892 1.054 1.487 2.016 1.487 1.082 0 1.928-.795 2.094-1.636.195-.975 1.144-1.579 2.071-1.218 1.08.418 1.547 1.347 1.258 2.508a5.166 5.166 0 0 1-1.47 1.815c-.687.587-1.139 1.182-1.42 2.372a8.68 8.68 0 0 1-.94 2.822 5.405 5.405 0 0 1-1.127 2.112c-.417.477-1.168.45-1.554.004zM8.01 1.706C7.625.32 6.556-.254 5.394.041a1.28 1.28 0 0 0-.295 2.12c.163.16.326.315.485.467.587.558 1.353.953 2.16.953 1.385 0 2.656-1.59 3.033-3.419a4.208 4.208 0 0 0-.74-1.25l-.014-.022A1.28 1.28 0 0 0 8.01 1.706z"/>
+                </svg>
+                <span class="text-xl font-bold text-gray-800">BloodBank</span>
+            </div>
+            <div id="profileLinks" class="space-x-2 flex items-center">
+                <span id="userName" class="font-semibold text-gray-700 text-xl md:text-2xl mr-2 user-greeting"></span>
+                <div id="navTabs" class="space-x-2">
+                    <button id="navProfileBtn" class="pill-button px-4 py-2 rounded-full font-semibold">Profile</button>
+                </div>
+                <button id="logoutBtn" class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2 px-4 rounded-full btn-hover-animation">Logout</button>
+            </div>
+        </nav>
+        
+        <div id="mainContent" class="bg-white rounded-3xl shadow-2xl p-6 md:p-10 max-w-4xl mx-auto my-12 relative z-10 border border-gray-100">
+            <div id="messageNotification" class="fixed top-4 left-1/2 -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transform transition-all duration-300 -translate-y-full opacity-0"></div>
+
+            <div id="donorProfileView" class="">
+                 <div class="flex flex-col md:flex-row items-center md:items-start text-center md:text-left space-y-6 md:space-y-0 md:space-x-8">
+                     <div class="w-32 h-32 md:w-40 md:h-40 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden mb-4 shadow-lg">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 16 16">
+                             <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                             <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                         </svg>
+                     </div>
+                     <div>
+                         <h1 id="profileName" class="text-3xl md:text-4xl font-bold text-gray-900"></h1>
+                         <p id="profileBloodGroup" class="text-xl md:text-2xl font-semibold mt-1 text-red-700 flex items-center justify-center md:justify-start">
+                             <span class="text-2xl mr-2">🩸</span>
+                             <span>Blood Group: </span><span class="font-extrabold ml-1"></span>
+                         </p>
+                     </div>
+                 </div>
+                 <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8 text-gray-700">
+                     <div class="flex items-center space-x-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM5.3 4.8l1.6 1.6A5.968 5.968 0 0110 4a6 6 0 014.243 1.757L14.7 5.3a8 8 0 00-4.7 12.243V18a1 1 0 102 0v-1.757A8.001 8.001 0 0010 2a7.96 7.96 0 00-4.7 1.5l1.6 1.6z" clip-rule="evenodd" /></svg>
+                         <span class="font-medium">Age:</span>
+                         <span id="profileAge"></span>
+                     </div>
+                     <div class="flex items-center space-x-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                         <span class="font-medium">Location:</span>
+                         <span id="profileLocation"></span>
+                     </div>
+                     <div class="flex items-center space-x-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.928.688l2.258 4.516a1 1 0 01-.06.876l-1.4 1.4a1 1 0 00-.28 1.455c.421.744.978 1.42 1.637 2.035.66.615 1.373 1.157 2.155 1.603a1 1 0 001.456-.28l1.4-1.4a1 1 0 01.876-.06l4.516 2.258A1 1 0 0118 16.847V18a2 2 0 01-2 2H4a2 2 0 01-2-2V3z"/></svg>
+                         <span class="font-medium">Contact:</span>
+                         <span id="profileContact"></span>
+                     </div>
+                     <div class="flex items-center space-x-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" /></svg>
+                         <span class="font-medium">Last Donation:</span>
+                         <span id="profileLastDonation"></span>
+                     </div>
+                 </div>
+                 <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                     <button id="donateBtn" class="py-3 px-6 rounded-xl text-white font-semibold btn-hover-animation btn-primary-gradient text-base">Donate Blood</button>
+                     <button id="requestBtn" class="py-3 px-6 rounded-xl text-white font-semibold btn-hover-animation btn-secondary-gradient text-base">Request Blood</button>
+                     <button id="editProfileBtn" class="py-3 px-6 rounded-xl text-white font-semibold btn-hover-animation btn-primary-gradient text-base">Edit Profile</button>
+                 </div>
+                 <div class="mt-12">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-4">Active Blood Requests</h2>
+                     <div id="requestList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal-overlay">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-xl mx-4 md:mx-0">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Edit Profile</h2>
+            <form id="editProfileForm" class="space-y-4">
+                <div>
+                    <label for="editName" class="block text-sm font-medium text-gray-700">Name</label>
+                    <input type="text" id="editName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div>
+                    <label for="editAge" class="block text-sm font-medium text-gray-700">Age</label>
+                    <input type="number" id="editAge" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div>
+                    <label for="editBloodGroup" class="block text-sm font-medium text-gray-700">Blood Group</label>
+                    <select id="editBloodGroup" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                        <option value="">Select...</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="editLocation" class="block text-sm font-medium text-gray-700">Location</label>
+                    <input type="text" id="editLocation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div>
+                    <label for="editContact" class="block text-sm font-medium text-gray-700">Contact</label>
+                    <input type="email" id="editContact" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div class="flex justify-end space-x-3 mt-6">
+                    <button type="button" id="cancelEditBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg btn-hover-animation">
+                        Cancel
+                    </button>
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg btn-hover-animation">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- External JavaScript File -->
+    <script src="donor-script.js"></script>
+</body>
+</html>
